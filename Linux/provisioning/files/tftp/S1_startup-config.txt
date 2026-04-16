@@ -1,0 +1,188 @@
+
+!
+! Last configuration change at 02:48:01 UTC Mon Mar 1 1993
+!
+version 15.0
+no service pad
+no service timestamps debug uptime
+no service timestamps log uptime
+service password-encryption
+!
+hostname S1
+!
+boot-start-marker
+boot-end-marker
+!
+enable secret 5 $1$mERr$GbpJzpzIDj5Z9M0guq9qN1
+!
+no aaa new-model
+system mtu routing 1500
+!
+!
+no ip domain-lookup
+!
+!
+crypto pki trustpoint TP-self-signed-3210985856
+ enrollment selfsigned
+ subject-name cn=IOS-Self-Signed-Certificate-3210985856
+ revocation-check none
+ rsakeypair TP-self-signed-3210985856
+!
+!
+crypto pki certificate chain TP-self-signed-3210985856
+ certificate self-signed 01
+  3082022B 30820194 A0030201 02020101 300D0609 2A864886 F70D0101 05050030 
+  31312F30 2D060355 04031326 494F532D 53656C66 2D536967 6E65642D 43657274 
+  69666963 6174652D 33323130 39383538 3536301E 170D3933 30333031 30303034 
+  30375A17 0D323030 31303130 30303030 305A3031 312F302D 06035504 03132649 
+  4F532D53 656C662D 5369676E 65642D43 65727469 66696361 74652D33 32313039 
+  38353835 3630819F 300D0609 2A864886 F70D0101 01050003 818D0030 81890281 
+  8100B255 EA8302F1 75D4D202 E8A536F8 6289DF5C 8681CA2A CA915EB6 FB15D0CC 
+  C85F2E3E 8F304C8A A97CAA2F 69F3FE84 B70B03C3 33714A6E 09A64A69 9DD0B694 
+  9BD05FBD A2C4692B 577744F3 DF4D61BA 50186920 8EFC2914 BDB423B6 F2690118 
+  7E3E0031 770AC664 F3890750 9B385432 5AEC35F1 634FD1CC CA187BC5 14089FC6 
+  EB230203 010001A3 53305130 0F060355 1D130101 FF040530 030101FF 301F0603 
+  551D2304 18301680 1477E4B0 2200155B 3F2D00DB 15635178 1D986FA3 DE301D06 
+  03551D0E 04160414 77E4B022 00155B3F 2D00DB15 6351781D 986FA3DE 300D0609 
+  2A864886 F70D0101 05050003 8181008A AD476340 257CF59C 157E1800 82AF9276 
+  498824F9 8623C6B7 CE261BD6 9C05F8A6 E9813242 50C9AC2E 090389C6 BD6DE398 
+  A4D427E3 B2AE99A1 F1A327C7 D4F187AF 7E73A9DA 525701FA CD1F78ED 04330A6B 
+  835BBA77 7E85BF26 8EAD357E 3400783B A9D63097 4E06004A 9794BFCC 03856A94 
+  723E7ADB CE541AEC 6B34EAE7 F5A103
+  	quit
+!
+!
+!
+!
+!
+spanning-tree mode pvst
+spanning-tree extend system-id
+!
+vlan internal allocation policy ascending
+!
+!
+!
+!
+!
+!
+interface FastEthernet0/1
+ switchport access vlan 13
+ switchport mode access
+!
+interface FastEthernet0/2
+ switchport access vlan 42
+ switchport mode access
+!
+interface FastEthernet0/3
+ switchport access vlan 42
+ switchport mode access
+!
+interface FastEthernet0/4
+ switchport access vlan 42
+ switchport mode access
+!
+interface FastEthernet0/5
+!
+interface FastEthernet0/6
+ switchport access vlan 99
+ switchport mode access
+!
+interface FastEthernet0/7
+ switchport access vlan 99
+ switchport mode access
+!
+interface FastEthernet0/8
+ switchport access vlan 99
+ switchport mode access
+!
+interface FastEthernet0/9
+ switchport access vlan 99
+ switchport mode access
+!
+interface FastEthernet0/10
+ switchport access vlan 11
+ switchport mode access
+!
+interface FastEthernet0/11
+ switchport access vlan 99
+ switchport mode access
+!
+interface FastEthernet0/12
+ switchport access vlan 99
+ switchport mode access
+!
+interface FastEthernet0/13
+ switchport access vlan 99
+ switchport mode access
+!
+interface FastEthernet0/14
+ switchport access vlan 99
+ switchport mode access
+!
+interface FastEthernet0/15
+ switchport access vlan 99
+ switchport mode access
+!
+interface FastEthernet0/16
+ switchport access vlan 99
+ switchport mode access
+!
+interface FastEthernet0/17
+ switchport access vlan 99
+ switchport mode access
+!
+interface FastEthernet0/18
+ switchport access vlan 99
+ switchport mode access
+!
+interface FastEthernet0/19
+ switchport access vlan 99
+ switchport mode access
+!
+interface FastEthernet0/20
+ switchport access vlan 99
+ switchport mode access
+!
+interface FastEthernet0/21
+ switchport access vlan 99
+ switchport mode access
+!
+interface FastEthernet0/22
+ switchport access vlan 99
+ switchport mode access
+!
+interface FastEthernet0/23
+ switchport access vlan 99
+ switchport mode access
+!
+interface FastEthernet0/24
+ switchport access vlan 99
+ switchport mode access
+!
+interface GigabitEthernet0/1
+ switchport trunk allowed vlan 1,11,13,42
+ switchport mode trunk
+!
+interface GigabitEthernet0/2
+ switchport trunk allowed vlan 1,11,13,42
+ switchport mode trunk
+!
+interface Vlan1
+ ip address 192.168.101.234 255.255.255.248
+!
+ip http server
+ip http secure-server
+!
+banner motd Toegang enkel voor bevoegden!!!
+!
+line con 0
+ password 7 083343411D
+ login
+line vty 0 4
+ password 7 083343411D
+ login
+line vty 5 15
+ password 7 083343411D
+ login
+!
+end

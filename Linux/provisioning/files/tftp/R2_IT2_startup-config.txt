@@ -1,0 +1,205 @@
+
+!
+! Last configuration change at 13:53:45 UTC Thu May 2 2024
+!
+version 16.9
+no service timestamps debug uptime
+no service timestamps log uptime
+service password-encryption
+platform qfp utilization monitor load 80
+no platform punt-keepalive disable-kernel-core
+!
+hostname R2
+!
+boot-start-marker
+boot-end-marker
+!
+!
+vrf definition Mgmt-intf
+ !
+ address-family ipv4
+ exit-address-family
+ !
+ address-family ipv6
+ exit-address-family
+!
+enable secret 5 $1$mERr$GbpJzpzIDj5Z9M0guq9qN1
+!
+no aaa new-model
+!
+!
+!
+!
+login on-success log
+!
+!
+!
+!
+!
+!
+!
+subscriber templating
+ipv6 unicast-routing
+multilink bundle-name authenticated
+!
+!
+!
+crypto pki trustpoint TP-self-signed-258368275
+ enrollment selfsigned
+ subject-name cn=IOS-Self-Signed-Certificate-258368275
+ revocation-check none
+ rsakeypair TP-self-signed-258368275
+!
+crypto pki trustpoint TP-self-signed-3243866577
+ enrollment selfsigned
+ subject-name cn=IOS-Self-Signed-Certificate-3243866577
+ revocation-check none
+ rsakeypair TP-self-signed-3243866577
+!
+!
+crypto pki certificate chain TP-self-signed-258368275
+ certificate self-signed 01
+  3082032E 30820216 A0030201 02020101 300D0609 2A864886 F70D0101 05050030 
+  30312E30 2C060355 04031325 494F532D 53656C66 2D536967 6E65642D 43657274 
+  69666963 6174652D 32353833 36383237 35301E17 0D323430 35303231 31353533 
+  365A170D 33303031 30313030 30303030 5A303031 2E302C06 03550403 1325494F 
+  532D5365 6C662D53 69676E65 642D4365 72746966 69636174 652D3235 38333638 
+  32373530 82012230 0D06092A 864886F7 0D010101 05000382 010F0030 82010A02 
+  82010100 B4DFE7C0 ED1C26BC C03C03E8 8A0A0733 BECAFFE5 7D177B26 2D56AF20 
+  36A9E024 2AF24D4D 8438E3CA 969D17B7 02DFE413 43E6FBE9 59B4C47D B1074890 
+  65EC1ACA EC07BEA9 DF46EB47 1F66ACA5 A0A64565 34A0DA9D FB276DE6 C36B7CFB 
+  F8748C54 63ADD0A5 9130D280 9D154B5B C5FAEB15 BF67F5E0 7904B10D 8D411CA3 
+  56FC3F71 69536FF5 B3D9CADB B3CB8798 F79C50DB 9A33884D 9AF3AE5B B56CB49F 
+  37F1F5F8 13C3266C B9113A71 E5E0FF5B 83880CE3 6747D6BD 8CCEEA8E 4442981B 
+  42F24A5B C9312B49 4172B621 64390DD3 7747F05A 55D3C737 777359BD 7F44BD19 
+  B54BE26C 2BBEB5DA D24FABA6 CE0CA07B 73160F5A 3E105633 A5BC6108 0B4B97E0 
+  44274BC1 02030100 01A35330 51300F06 03551D13 0101FF04 05300301 01FF301F 
+  0603551D 23041830 168014C4 5C46B777 C25A6C7D 77297234 0227B75E 5DF91830 
+  1D060355 1D0E0416 0414C45C 46B777C2 5A6C7D77 29723402 27B75E5D F918300D 
+  06092A86 4886F70D 01010505 00038201 01009E9F 5F0D7EBD 59C63DAB 7B97E799 
+  B7C3B574 51DFF449 C915B6B7 794B3C65 E48EEDDD B9C7CB9B 958ACC5E 2308A756 
+  BA065295 BA9C829F 04BD0EA0 37435FAB AEB6F07C 573A6177 8862B018 36D6DF6A 
+  4CC83D30 4769C9A7 7B0F6707 BF1F9A70 83C96822 27898B87 A9C1BE09 F2DC05DC 
+  16E7CE96 A90AA439 D1452CBA B6872FEB 2DBB87BF 31B53B49 6D200E5D 014BDB10 
+  E18064D5 F5B4399E 8316A44F 07561ACE CCD69D67 58158284 F9499E13 87A865E6 
+  FB52C928 6EB09B2B 4DC466A8 1C9883F3 8B957AAE D3B78522 1DD6EEB5 D6836B60 
+  80A99F3B 116912DB 5F70EE71 21C593FB AA3DB93C 59AD929A 36DF832C 13CDC589 
+  B66A64EA 33325892 AAEB5BED F2D3A8B3 9073
+  	quit
+crypto pki certificate chain TP-self-signed-3243866577
+!
+license udi pid ISR4321/K9 sn FDO21140M73
+no license smart enable
+diagnostic bootup level minimal
+!
+spanning-tree mode pvst
+spanning-tree extend system-id
+!
+!
+!
+!
+redundancy
+ mode none
+!
+!
+!
+!
+!
+!
+!
+!
+interface GigabitEthernet0/0/0
+ description Verbinding met leslokaalnetwerk
+ ip address 172.22.200.101 255.255.0.0
+ ip nat outside
+ negotiation auto
+!
+interface GigabitEthernet0/0/1
+ no ip address
+ negotiation auto
+!
+interface GigabitEthernet0/0/1.1
+ encapsulation dot1Q 1 native
+ ip address 192.168.101.237 255.255.255.248
+ ip nat inside
+ standby 1 ip 192.168.101.238
+ standby 1 priority 110
+ standby 1 preempt
+!
+interface GigabitEthernet0/0/1.11
+ encapsulation dot1Q 11
+ ip address 192.168.101.125 255.255.255.128
+ ip helper-address 192.168.101.195
+ ip nat inside
+ standby version 2
+ standby 11 ip 192.168.101.126
+ standby 11 priority 110
+ standby 11 preempt
+!
+interface GigabitEthernet0/0/1.13
+ encapsulation dot1Q 13
+ ip address 192.168.101.229 255.255.255.248
+ ip nat inside
+ standby 13 ip 192.168.101.230
+ standby 13 priority 110
+ standby 13 preempt
+!
+interface GigabitEthernet0/0/1.42
+ encapsulation dot1Q 42
+ ip address 192.168.101.205 255.255.255.240
+ ip nat inside
+ standby 42 ip 192.168.101.206
+ standby 42 priority 110
+ standby 42 preempt
+!
+interface Serial0/1/0
+ no ip address
+ shutdown
+!
+interface Serial0/1/1
+ no ip address
+ shutdown
+!
+interface GigabitEthernet0
+ vrf forwarding Mgmt-intf
+ no ip address
+ shutdown
+ negotiation auto
+!
+ip forward-protocol nd
+no ip http server
+ip http authentication local
+no ip http secure-server
+ip http client source-interface GigabitEthernet0/0/0
+ip tftp source-interface GigabitEthernet0/0/1
+ip nat inside source list 1 interface GigabitEthernet0/0/0 overload
+ip route 0.0.0.0 0.0.0.0 GigabitEthernet0/0/0 172.22.255.254
+!
+!
+access-list 1 permit 192.168.101.0 0.0.0.255
+!
+!
+!
+!
+control-plane
+!
+banner motd Toegang enkel voor bevoegden!!!
+!
+line con 0
+ exec-timeout 0 0
+ password 7 083343411D
+ login
+ transport input none
+ stopbits 1
+line aux 0
+ stopbits 1
+line vty 0 4
+ password 7 083343411D
+ login
+!
+!
+!
+!
+!
+!
+end
